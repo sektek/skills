@@ -23,10 +23,13 @@ Researching, writing, and reviewing developer documentation.
 | Skill | Purpose |
 |---|---|
 | `api-research` | Research a project's public APIs, terminology, and contracts before documenting them |
+| `architecture-decision-record` | Write, revise, or review architectural decisions |
 | `code-examples` | Write and verify code examples |
 | `conceptual-documentation` | Explain a system's mental model without duplicating reference or how-to guides |
+| `decision-record` | Shared conventions for writing, maintaining, and reviewing decision records |
 | `documentation-review` | Review documentation |
 | `documentation-workflow` | Decide where a documentation change belongs |
+| `engineering-decision-record` | Write, revise, or review engineering practices and standards as decision records |
 | `how-to-guide` | Task-oriented guides that end in a verifiable outcome |
 | `jsdoc` | JSDoc and TSDoc comments on JavaScript and TypeScript declarations |
 | `markdown-authoring` | Markdown conventions |
