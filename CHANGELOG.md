@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.0](https://github.com/sektek/skills/compare/v1.1.0...v1.2.0) (2026-12-03)
+
+### Features
+
+* add composable decision record skills ([#24](https://github.com/sektek/skills/issues/24)) ([deeaf9c](https://github.com/sektek/skills/commit/deeaf9c1bbe5c47b815aae4e2c05727e20921be4))
+
 ## [1.1.0](https://github.com/sektek/skills/compare/v1.0.1...v1.1.0) (2026-11-19)
 
 ### Features
