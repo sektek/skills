@@ -10,7 +10,7 @@
     {
       "name": "documentation",
       "description": "Skills for researching, writing, and reviewing developer documentation.",
-      "source": ".",
+      "source": "./",
       "strict": false,
       "skills": [
         "./skills/documentation/"
@@ -19,7 +19,7 @@
     {
       "name": "dev-workflow",
       "description": "Skills for taking work from a Linear ticket to reviewed pull requests: tickets, worktrees, verification, self-review, and PR handling.",
-      "source": ".",
+      "source": "./",
       "strict": false,
       "skills": [
         "./skills/dev-workflow/"
@@ -28,7 +28,7 @@
     {
       "name": "environment",
       "description": "Neutral environment templates (conventions, branch naming, roles) that a private profile replaces with its own. Install only one implementation of each environment skill.",
-      "source": ".",
+      "source": "./",
       "strict": false,
       "skills": [
         "./skills/environment/"

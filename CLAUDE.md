@@ -6,7 +6,7 @@ Agent Skills, published as a Claude Code plugin marketplace named `sektek-skills
 ## Layout
 
 - `skills/<group>/<skill>/SKILL.md`: groups `documentation`, `dev-workflow`, `environment`.
-- `.claude-plugin/marketplace.json`: one plugin per group (`source` ".", `strict` false, `skills`
+- `.claude-plugin/marketplace.json`: one plugin per group (`source` "./", `strict` false, `skills`
   path to the group). No `version` field in plugin entries.
 - `scripts/`: the skill and marketplace validators, with their tests.
 - `docs/harnesses/`: how each other harness handles this tree.

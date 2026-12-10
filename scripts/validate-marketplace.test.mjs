@@ -14,7 +14,7 @@ const repoRoot = join(dirname(script), '..');
 let root;
 let counter = 0;
 
-const entry = (name, skills) => ({ name, source: '.', strict: false, skills });
+const entry = (name, skills) => ({ name, source: './', strict: false, skills });
 
 function makeRepo({ dirs = ['skills/a', 'skills/b'], manifest, raw } = {}) {
   const dir = join(root, `case-${counter++}`);
@@ -117,8 +117,15 @@ describe('validateMarketplace', () => {
     assert.match(errors[0], /skills\/a: group directory is used by 2 plugins \(a, c\)/);
   });
 
+  it('reports a relative source that does not start with "./"', () => {
+    const manifest = { plugins: [{ ...valid.plugins[0], source: '.' }, valid.plugins[1]] };
+    assert.deepEqual(validateMarketplace(makeRepo({ manifest })), [
+      'plugins[0] (a): "source" "." must start with "./"',
+    ]);
+  });
+
   it('requires every plugin to list skills', () => {
-    const manifest = { plugins: [...valid.plugins, { name: 'c', source: '.' }] };
+    const manifest = { plugins: [...valid.plugins, { name: 'c', source: './' }] };
     assert.match(validateMarketplace(makeRepo({ manifest }))[0], /"skills" must be a non-empty array/);
   });
 });

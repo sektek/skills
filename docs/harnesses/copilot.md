@@ -141,7 +141,7 @@ Practical consequence: a project that carries its own skill of the same name ove
 
 ## Plugin grouping gap
 
-The marketplace manifest declares three plugins (`documentation`, `dev-workflow`, `environment`), each with `source: "."` and a `skills` path. Verified: after `copilot plugin install documentation@sektek-skills`, the CLI listed all 24 skills as plugin skills, including the `dev-workflow` and `environment` groups. Copilot does not apply the manifest's per-group `skills` path, so installing one plugin exposes the whole tree. The GitHub plugin documentation describes components in a `skills/` directory and does not mention a `skills` manifest field (<https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-cli-plugins>).
+The marketplace manifest declares three plugins (`documentation`, `dev-workflow`, `environment`), each with `source: "./"` and a `skills` path. Verified (when `source` was `"."`): after `copilot plugin install documentation@sektek-skills`, the CLI listed all 24 skills as plugin skills, including the `dev-workflow` and `environment` groups. Copilot does not apply the manifest's per-group `skills` path, so installing one plugin exposes the whole tree. The GitHub plugin documentation describes components in a `skills/` directory and does not mention a `skills` manifest field (<https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-cli-plugins>).
 
 Consequences:
 
