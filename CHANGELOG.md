@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.1](https://github.com/sektek/skills/compare/v1.2.0...v1.2.1) (2026-12-10)
+
+### Bug Fixes
+
+* **skills:** use "./" plugin sources so marketplace sync accepts the plugins ([#26](https://github.com/sektek/skills/issues/26)) ([ca5ea18](https://github.com/sektek/skills/commit/ca5ea183913b547cf383fa536df6858223e6b09a))
+
 ## [1.2.0](https://github.com/sektek/skills/compare/v1.1.0...v1.2.0) (2026-12-03)
 
 ### Features
