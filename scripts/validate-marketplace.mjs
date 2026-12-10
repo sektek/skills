@@ -44,6 +44,11 @@ export function validateMarketplace(root) {
       names.add(plugin.name);
     }
 
+    const source = plugin?.source;
+    if (typeof source === 'string' && !source.startsWith('./')) {
+      errors.push(`${label}: "source" ${JSON.stringify(source)} must start with "./"`);
+    }
+
     const paths = plugin?.skills;
     if (!Array.isArray(paths) || paths.length === 0) {
       errors.push(`${label}: "skills" must be a non-empty array of paths`);
