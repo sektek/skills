@@ -17,6 +17,21 @@ Apply the `technical-writing` and `markdown-authoring` skills. If a required ski
 - Distinguish an open question from a proposed or approved decision. Ask the developer to resolve material ambiguity; do not infer approval from a request to write a record.
 - Keep one coherent decision per record. Link related decisions rather than duplicating them.
 
+## Discover applicable decisions
+
+- Read project governance documents and follow their references to authoritative
+  decision repositories or indexes.
+- Identify the languages affected by the work from project configuration and
+  source files. Read the general decision index and any applicable language
+  indexes identified by the authoritative repository.
+- Apply the scope and precedence rules documented by those sources. In
+  multi-language projects, distinguish shared decisions from those applicable
+  only to a particular language.
+- Use the relevant scope's numbering sequence and index when creating records.
+  Identical numbers in separate scopes do not identify the same decision.
+- Report inaccessible authoritative sources or unresolved precedence conflicts
+  rather than assuming that no applicable decisions exist.
+
 ## Write the record
 
 Follow the established local template. In its absence, use these sections, adapting headings to the decision type:
