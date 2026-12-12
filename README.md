@@ -33,6 +33,7 @@ Researching, writing, and reviewing developer documentation.
 | `how-to-guide` | Task-oriented guides that end in a verifiable outcome |
 | `jsdoc` | JSDoc and TSDoc comments on JavaScript and TypeScript declarations |
 | `markdown-authoring` | Markdown conventions |
+| `playbook` | Write, revise, or review repeatable operational procedures for humans or agents |
 | `readme` | Create, revise, or review README files |
 | `technical-writing` | Editorial conventions for developer-facing documentation |
 
@@ -64,6 +65,7 @@ Shared vocabulary (`roles`) and neutral templates (`branch-naming`, `linear-work
 | `roles` | Defines "the developer" and "the agent" (shared vocabulary, not a template) |
 | `branch-naming` | Branch naming convention |
 | `linear-workspace` | Linear team, labels, and title conventions |
+| `documentation-environment` | Documentation placement, naming, and discovery defaults, overridable per repository |
 | `dev-environment` | Build, lint, and test commands, worktree setup, commit and release rules |
 
 `gh-stack` is intentionally not in this repository. Several `dev-workflow` skills refer to it by
@@ -91,10 +93,10 @@ this repository.
 
 ## Environment skills
 
-The `environment` plugin holds `roles`, which is shared vocabulary, and three neutral templates:
-`branch-naming`, `linear-workspace`, and `dev-environment`. The templates set no
+The `environment` plugin holds `roles`, which is shared vocabulary, and four neutral templates:
+`branch-naming`, `linear-workspace`, `dev-environment`, and `documentation-environment`. The templates set no
 environment-specific values. Other skills read them whenever
-they need a branch name, a ticket or PR title style, or a build, lint, or test command.
+they need a branch name, a ticket or PR title style, a build, lint, or test command, or documentation placement and naming conventions.
 
 To supply your own values, write a private implementation of each template under the same name,
 keeping the sections the template lists under "What an implementation must provide". Install
