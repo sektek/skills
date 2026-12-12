@@ -28,7 +28,7 @@ run `node --test` without a path.
   name, with a line telling the agent to stop and ask when a needed skill is missing.
 - Skill names are unique across all groups.
 - To add a skill, put it under the right group and make the marketplace check pass.
-- `branch-naming`, `linear-workspace` and `dev-environment` in `environment` are neutral templates
+- `branch-naming`, `linear-workspace`, `dev-environment`, and `documentation-environment` in `environment` are neutral templates
   that a private implementation replaces; exactly one implementation of each must be installed.
   `roles` is shared vocabulary, not a template; keep it neutral. `gh-stack` is deliberately absent; it is installed
   from its upstream repository.
