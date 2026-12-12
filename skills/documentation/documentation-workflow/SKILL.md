@@ -18,10 +18,13 @@ A code change does **not** imply a README change, or even a documentation change
 3. What is the narrowest useful location for the information, following the repository's established documentation structure?
 4. Would a brief README mention or link materially improve discovery for someone evaluating or starting with the project?
 
+Apply the `documentation-environment` skill to resolve placement, naming, and discovery conventions. If it is unavailable, stop and ask the developer how to proceed. Repository-specific conventions override environment defaults; do not invent paths.
+
 Choose by reader need rather than by the file most convenient to edit:
 
 - **README:** Project purpose, primary capabilities, first useful task, and navigation. Add material only when it changes what an arriving reader needs to understand or find.
 - **How-to guide:** Steps to accomplish a specific task, including optional or advanced workflows.
+- **Playbook:** Repeatable operational procedures with execution constraints, verification, and recovery; use the `playbook` skill when authoring one. If unavailable, stop and ask the developer.
 - **Reference:** API signatures, options, configuration, defaults, and exhaustive behavior details.
 - **Explanation or architecture:** Rationale, mental models, tradeoffs, and design decisions.
 - **Migration guide or changelog:** Breaking changes, upgrade actions, and release history.
