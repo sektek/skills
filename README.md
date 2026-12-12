@@ -65,7 +65,7 @@ Shared vocabulary (`roles`) and neutral templates (`branch-naming`, `linear-work
 | `roles` | Defines "the developer" and "the agent" (shared vocabulary, not a template) |
 | `branch-naming` | Branch naming convention |
 | `linear-workspace` | Linear team, labels, and title conventions |
-| `documentation-environment` | Documentation placement, naming, and discovery defaults, overridable per repository |
+| `documentation-environment` | Portable documentation placement, naming, and discovery defaults, overridable per environment or repository |
 | `dev-environment` | Build, lint, and test commands, worktree setup, commit and release rules |
 
 `gh-stack` is intentionally not in this repository. Several `dev-workflow` skills refer to it by
@@ -94,8 +94,7 @@ this repository.
 ## Environment skills
 
 The `environment` plugin holds `roles`, which is shared vocabulary, and four neutral templates:
-`branch-naming`, `linear-workspace`, `dev-environment`, and `documentation-environment`. The templates set no
-environment-specific values. Other skills read them whenever
+`branch-naming`, `linear-workspace`, `dev-environment`, and `documentation-environment`. The templates provide portable defaults where applicable, not environment-specific values. Other skills read them whenever
 they need a branch name, a ticket or PR title style, a build, lint, or test command, or documentation placement and naming conventions.
 
 To supply your own values, write a private implementation of each template under the same name,
