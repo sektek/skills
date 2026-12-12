@@ -1,11 +1,11 @@
 ---
 name: documentation-environment
-description: Neutral template for documentation placement, naming, and indexing conventions. Read when selecting where documentation belongs. A private implementation replaces it; install only one.
+description: Default template for documentation placement, naming, and indexing conventions. Read when selecting where documentation belongs. A private implementation replaces it; install only one.
 ---
 
 # Documentation environment
 
-> **Neutral template.** No environment-specific paths or conventions are set. A private implementation replaces this skill. Install exactly one implementation.
+> **Default template.** These are portable defaults, not mandatory repository conventions. A private implementation may replace them. Install exactly one implementation.
 
 ## Resolve conventions
 
@@ -20,11 +20,24 @@ Repository-specific conventions may override environment defaults independently;
 
 ## Documentation locations
 
-No default locations are set. Resolve the documentation root and locations for playbooks, how-to guides, conceptual documentation, reference documentation, architecture decision records, engineering decision records, and other documentation categories as applicable.
+Use these repository-relative defaults only when higher-priority conventions do not specify a location:
+
+| Category | Default location |
+|---|---|
+| Documentation root | `docs/` |
+| Playbooks | `docs/playbooks/` |
+| How-to guides | `docs/guides/` |
+| Conceptual documentation | `docs/concepts/` |
+| Reference documentation | `docs/reference/` |
+| Architecture decision records | `docs/decisions/` |
+| Engineering decision records | `docs/decisions/` |
+| Project README | `README.md` |
+
+Resolve category paths relative to an overridden documentation root unless a category-specific path is specified. Create directories only when needed. For other categories, follow the resolution order above.
 
 ## Naming and discovery
 
-No default file naming, identifier, index, or navigation conventions are set. Follow the resolution order above. Do not create an index solely because this skill exists.
+Use descriptive kebab-case Markdown filenames. For decision records, use sequential four-digit identifiers followed by a descriptive slug (for example, `0001-select-storage.md`); inspect existing records before allocating an identifier. Update an existing relevant index or navigation entry when applicable. Prefer `README.md` for a directory index when one is needed. Do not create an index solely because this skill exists.
 
 ## What an implementation must provide
 
