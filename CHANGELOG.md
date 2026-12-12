@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.0](https://github.com/sektek/skills/compare/v1.2.1...v1.3.0) (2026-12-12)
+
+### Features
+
+* add playbook and documentation environment skills ([#27](https://github.com/sektek/skills/issues/27)) ([80b3410](https://github.com/sektek/skills/commit/80b341092e2bf558a50bd125cede63400bdcab8c))
+
 ## [1.2.1](https://github.com/sektek/skills/compare/v1.2.0...v1.2.1) (2026-12-10)
 
 ### Bug Fixes
