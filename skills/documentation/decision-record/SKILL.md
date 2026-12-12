@@ -7,7 +7,7 @@ description: Write, revise, or review decision records that preserve a decision,
 
 Record a consequential choice and why it was made so future readers can understand and revisit it without reconstructing the original discussion.
 
-Apply the `technical-writing` and `markdown-authoring` skills. If a required skill is unavailable, stop and ask the developer how to proceed.
+Apply the `technical-writing`, `markdown-authoring`, and `documentation-environment` skills. Resolve placement, naming, and indexing using the environment skill's precedence rules. If a required skill is unavailable, stop and ask the developer how to proceed.
 
 ## Establish scope and intent
 
