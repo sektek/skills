@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.4.0](https://github.com/sektek/skills/compare/v1.3.0...v1.4.0) (2026-12-18)
+
+### Features
+
+* discover language-scoped decision records ([#25](https://github.com/sektek/skills/issues/25)) ([822704d](https://github.com/sektek/skills/commit/822704d03ca388c2bb58c2862d292dffedf25d16))
+
 ## [1.3.0](https://github.com/sektek/skills/compare/v1.2.1...v1.3.0) (2026-12-12)
 
 ### Features
