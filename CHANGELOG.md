@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.0](https://github.com/sektek/skills/compare/v1.4.0...v1.5.0) (2026-12-25)
+
+### Features
+
+* **skills:** add engineering skills for accepted decisions ([#28](https://github.com/sektek/skills/issues/28)) ([9326816](https://github.com/sektek/skills/commit/9326816cbd83400d29c21c7938c6cd0981fd4422))
+
 ## [1.4.0](https://github.com/sektek/skills/compare/v1.3.0...v1.4.0) (2026-12-18)
 
 ### Features
