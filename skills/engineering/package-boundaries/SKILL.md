@@ -5,6 +5,8 @@ description: Decide whether to extract a library, isolate an adapter dependency,
 
 # Package boundaries
 
+Source EDRs include general 0007 and 0011.
+
 Follow more specific organization, team, and project decisions. List consumers by
 application, the runtime and dependencies each needs, and who must coordinate upgrades.
 Make two decisions separately.

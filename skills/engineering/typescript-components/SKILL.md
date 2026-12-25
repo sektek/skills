@@ -5,15 +5,18 @@ description: Write or review TypeScript classes, constructor options, object and
 
 # TypeScript components
 
+Source EDRs include TypeScript 0001–0004 and general 0010.
+
 Extend general engineering guidance within TypeScript. Honor applicable organization, team,
 and project decisions first. Inspect callers, subclasses, and existing public signatures
 before changing a contract. Flag compatibility impact and update affected callers.
 
 ## Choose the declaration
 
-Use `interface` for object contracts intentionally extended or implemented by classes,
-including extensible base options. Use `type` otherwise, always for function signatures.
-A possible future subclass is insufficient reason to choose an interface.
+Use `interface` for object contracts intentionally designed for extension or class
+implementation. Use it for both extensible base options and specialized options extending
+them. Intent is enough before the first implementation exists. Hypothetical future use
+alone is insufficient. Use `type` for everything else, always for function signatures.
 
 Use one explicitly typed parameter named `opts` for dependencies or configuration, even
 a single dependency. Require inputs without sensible defaults. Leave no-argument constructors
@@ -22,33 +25,51 @@ arguments require options. Follow externally mandated signatures where they diff
 including required error constructor signatures.
 
 ```ts
-type ReadText = (key: string) => Promise<string>
-type ReaderOptions = { read: ReadText; prefix?: string }
+interface Provider<T> {
+  get(): Promise<T>
+}
 
-class Reader {
-  private readonly read: ReadText
-  private readonly prefix: string
+interface ProviderOptions {
+  timeoutMs: number
+}
 
-  constructor(opts: ReaderOptions) {
-    this.read = opts.read
-    this.prefix = opts.prefix ?? ''
+interface HttpProviderOptions extends ProviderOptions {
+  url: string
+}
+
+type Point = { x: number; y: number }
+type LoadPoint = () => Promise<Point>
+type StaticOptions = { value: Point }
+
+class StaticProvider implements Provider<Point> {
+  private readonly value: Point
+
+  constructor(opts: StaticOptions) {
+    this.value = opts.value
   }
 
-  get(key: string) {
-    return this.read(this.prefix + key)
+  async get() {
+    return this.value
   }
 }
 ```
 
+The provider is a class contract. HTTP options specialize a deliberate extension point.
+Static options describe only the inputs to one constructor. Keep them a type even though
+TypeScript would also accept an interface.
+
 Use `private` internally and `protected` for intentional subclass access. Avoid accessors
-whose only purpose is preserving hard privacy. Reserve new `#` fields for demonstrated
-runtime privacy needs. Migrate existing fields only for a practical benefit. Specify
-serialized state explicitly and benchmark performance claims on representative workloads.
+whose only purpose is preserving hard privacy. Reserve new `#` fields for a specific, demonstrable
+benefit from runtime enforcement, such as preventing subclass field collisions.
+Migrate existing fields only for a practical benefit. Define
+an explicit serialization contract and benchmark performance claims on representative workloads.
 
 ## Check notifications
 
-Consider events for significant operations, lifecycle changes, or independently observable
-outcomes. Skip them when the invocation contract suffices. Use a Node.js-compatible emitter,
+Components should expose events for operationally significant actions, lifecycle changes,
+or outcomes consumers need to observe independently. Skip events when the invocation
+contract suffices. Expose cache hits and misses on a caching provider when callers need
+that visibility. Keep those events off the general Provider contract. Use a Node.js-compatible emitter,
 type event names and listener argument tuples, and document exactly when each event fires.
 
 For a write, verify that success fires only after persistence succeeds. If failure is

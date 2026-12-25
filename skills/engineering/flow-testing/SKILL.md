@@ -5,6 +5,8 @@ description: Add or review end-to-end integration tests when composing applicati
 
 # Flow testing
 
+Source EDRs include general 0002.
+
 Apply more specific organization, team, and project decisions first. Trace the production
 entry point through composition to observable outputs. Include a complete flow test in
 the same pull request that introduces the composition.
@@ -17,7 +19,9 @@ the same pull request that introduces the composition.
   the protocol boundary so request construction and response handling still run.
 - Provision isolated, production-equivalent infrastructure wherever its semantics matter.
   Run actual persistence code against the corresponding database engine and schema.
-  If infrastructure is unavailable, report the coverage gap. A mocked store cannot
+  Infrastructure definitions should allow self-contained tests without shared systems.
+  If infrastructure is unavailable, report verification as incomplete and do not advance.
+  A mocked store cannot
   establish that the complete flow works.
 
 ## Choose assertions
@@ -27,11 +31,12 @@ including emitted events. For example, submit a duplicate request through HTTP a
 the documented response, persisted state, and event count against the retry contract.
 
 Unit-test component and independent subflow contracts, including failures, edge conditions,
-and events. Controlled substitutes are appropriate at this level.
+and events. Controlled substitutes are appropriate at this level. Even comprehensive
+unit and subflow coverage cannot replace complete flow tests.
 
 For a defect, add a regression test through the affected flow. A wiring defect needs only
 that regression test. For a defect inside a component or independently tested subflow,
-also add a regression at that level.
+also add a regression at that level. Either test or implementation may come first.
 
 Run the relevant suites and check that CI actually ran and passed the flow tests before
 advancing the change, including requesting human or agent review when review comes next.
