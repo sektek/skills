@@ -4,7 +4,7 @@
     "name": "sektek"
   },
   "metadata": {
-    "description": "Reusable agent skills for documentation, development workflow, and environment conventions."
+    "description": "Reusable agent skills for documentation, engineering, development workflow, and environment conventions."
   },
   "plugins": [
     {
@@ -14,6 +14,15 @@
       "strict": false,
       "skills": [
         "./skills/documentation/"
+      ]
+    },
+    {
+      "name": "engineering",
+      "description": "Apply engineering decisions to component design, TypeScript, package boundaries, flow tests, and change delivery.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/engineering/"
       ]
     },
     {

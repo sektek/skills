@@ -1,6 +1,6 @@
 # Skills
 
-A collection of reusable Agent Skills for documentation work and for a
+A collection of reusable Agent Skills for documentation, engineering, and a
 ticket-to-pull-request development workflow. Each skill is a directory with a `SKILL.md` that an
 agent loads when a task matches the skill's description.
 
@@ -36,6 +36,24 @@ Researching, writing, and reviewing developer documentation.
 | `playbook` | Write, revise, or review repeatable operational procedures for humans or agents |
 | `readme` | Create, revise, or review README files |
 | `technical-writing` | Editorial conventions for developer-facing documentation |
+
+### engineering
+
+Use these skills independently of the ticket workflow. The last column maps each skill to
+the engineering decision records (EDRs) it implements. Numbers refer to general decisions
+unless marked TypeScript. When a decision changes, check the corresponding skill and its examples.
+
+| Skill | Use it to | EDRs |
+| --- | --- | --- |
+| `component-design` | Design, refactor, and review behavior and composition | 0001, 0003, 0004, 0008–0010 |
+| `typescript-components` | Define class, options, type, and event contracts | TypeScript 0001–0004, general 0010 |
+| `package-boundaries` | Decide where dependencies live and what to version independently | 0007, 0011 |
+| `flow-testing` | Test application flows and cover regressions | 0002 |
+| `change-delivery` | Split changes, sign commits, and check review readiness | 0002, 0005, 0006, 0012 |
+
+For example, when adding a TypeScript event handler, use `component-design` and
+`typescript-components` during implementation. Use `flow-testing` when wiring the handler
+into the application and `change-delivery` when preparing commits and pull requests.
 
 ### dev-workflow
 
@@ -78,6 +96,7 @@ Add the marketplace, then install the plugins you want:
 ```text
 /plugin marketplace add sektek/skills
 /plugin install documentation@sektek-skills
+/plugin install engineering@sektek-skills
 /plugin install dev-workflow@sektek-skills
 /plugin install environment@sektek-skills
 ```
