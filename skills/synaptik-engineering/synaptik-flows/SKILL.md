@@ -19,6 +19,9 @@ Keep general and TypeScript guidance unless explicitly superseded in scope.
 
 ## Trace ownership of the next step
 
+Choose roles by return value and propagation responsibility regardless of flow position.
+A Processor can also run independently or serve a request-reply interaction.
+
 | Role | Operation | Who propagates next? |
 | --- | --- | --- |
 | Endpoint | `handle` | Nobody. Perform the terminal responsibility and return no resulting event. |
@@ -29,11 +32,13 @@ A channel may route, discard, transform, or distribute zero or more original or 
 events locally or externally. A terminal transport handoff is still a channel. Successful
 send means only that the defined responsibility completed. Document any stronger guarantees
 about forwarding, processing, persistence, or receipt. Keep handlers independent of flow
-position and destination internals. Compose roles without forcing class inheritance.
+position and destination internals. Compose roles without requiring interface or class inheritance.
 
 A Gateway originates or introduces events and owns the initiating execution boundary.
-Extend `GatewayOptions<T extends Event = Event>` with required `handler: EventHandler<T>`
-inherited from the base. Start propagation through that handler and handle returned
+Each concrete gateway's options extend the existing `GatewayOptions<T>` and inherit
+its required `handler: EventHandler<T>`. Delegate independently variable gateway duties
+to configurable components with sensible defaults wherever possible.
+Start propagation through that handler and handle returned
 failures per the gateway contract. Leave subsequent propagation to handlers. Avoid imposing
 a common runtime interface, transport, polling, or lifecycle on every gateway.
 
@@ -47,6 +52,10 @@ a common runtime interface, transport, polling, or lifecycle on every gateway.
   boundary may suppress them. Test a filter with a throwing predicate, then with a passing
   predicate and a rejecting destination. Both failures should reach the caller. Only
   the first belongs in predicate error handling and instrumentation. Invoke downstream
-  outside that boundary unless managing or observing downstream execution is an explicit duty.
+  outside that boundary.
+- Keep downstream calls inside deliberate handling or observation boundaries. An
+  `ErrorTrapChannel` may suppress a downstream failure by contract. Its success says
+  only that it handled the failure. A channel measuring downstream execution may wrap
+  the call for timing while still propagating its failure.
 - Channels and gateways must expose component events independently of flow propagation.
   Check that adding a listener leaves the failure contract intact.

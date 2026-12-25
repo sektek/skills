@@ -22,29 +22,44 @@ Draw the producing and receiving flows separately. A logical boundary can be in 
 synchronous, and transient. Neither side can assume a Synaptik peer.
 
 - A Transport Channel ends the producing flow. Compose another channel for local continuation.
-  Document exactly when `send` completes and which guarantees it provides. Distinguish acceptance
-  for later delivery from delivery itself. Define how later failures reach observers.
-  When applicable, make blocking versus nonblocking delivery independent of batching.
+  Document the delivery boundary and when `send` completes. A broker may require confirmation,
+  while a job queue may complete delivery upon accepting a job.
+  - Blocking `send` stays pending until the configured delivery outcome is known. Propagate
+    delivery failure to that caller. Blocking alone promises no wait for consumption or processing.
+  - Nonblocking `send` may complete on acceptance for deferred delivery. Communicate later
+    failures through the documented failure notification contract.
+  - Where applicable, configure blocking independently of batching.
 - A Transport Gateway starts a new flow via its required handler. Keep receipt mechanics
   out of downstream contracts. Document how propagation success and failure map to supported
   acknowledgement, rejection, and redelivery operations. Keep processing and receipt outcomes
   separate even when the latter depends on the former.
-- Preserve native retry and redelivery options. Keep extra recovery policies independently
-  configurable. Provide sensible transport defaults for variable behavior, including
-  destination selection, delivery, acknowledgement, and rejection where applicable.
+  Where supported, allow acknowledgement on receipt or after successful propagation.
+  A job gateway may propagate failure to the executor to trigger its retry policy.
+- Keep native retry and redelivery available even with custom recovery. Allow independent
+  configuration of acknowledgement, rejection, recovery, destination selection, and delivery
+  where applicable. Supply sensible transport defaults.
 
 ## Separate conversions
 
 Serialization encodes data for transport. Deserialization decodes it. Transformation maps
 between event and transport data structures using relevant metadata. Supply that metadata
 to transformers. Allow independent replacement of each applicable step with common defaults.
-Skip unnecessary conversions. Test changing the decoder while retaining header mapping,
-then changing outbound metadata mapping while keeping the encoder.
+Let the transport determine necessary steps and ordering without prescribing interface
+names or provider types. Retain other defaults when replacing one step, provided adjacent
+input and output contracts still match. For example, swap decoders while preserving the
+transformer's input shape. Where headers exist, change header mapping without replacing
+a compatible body encoder.
 
 ## Verify the promises
 
-Test queued acceptance followed by failed delivery, successful processing followed by failed
-acknowledgement, and a decoding failure after successful receipt. Assert each operation's
-outcome separately. For managed transports test startup readiness, calls outside the active
+Hold delivery pending, then fail it. Verify blocking send waits and rejects. Repeat with
+nonblocking acceptance and verify the completed call stays successful while the failure
+notification arrives. Vary batching separately. Fail propagation under both acknowledgement
+policies. Check that receipt acknowledgement already occurred in the first case and that
+success-based acknowledgement is withheld in the second. Check rejection or redelivery
+against the configured policy.
+
+Assert processing success separately from a later acknowledgement failure.
+For managed transports test startup readiness, calls outside the active
 lifecycle, and shutdown with pending work. Check an injected externally owned connection
 remains usable after shutdown without a ProcessManager.

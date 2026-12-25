@@ -19,15 +19,17 @@ Keep general and TypeScript guidance unless explicitly superseded in scope.
 ## Resolve dependencies once
 
 Find the existing Utility Belt contract before defining a new one. For a single operation,
-the function type owns the signature. The behavioral interface references that type as a
-named property. The component type accepts either representation. For example, given
+Utility Belt must provide three types. The function type owns the signature, the behavioral
+interface references it as a named property, and the component union accepts either form.
+Consumers needing only that operation should accept the union. For example, given
 `ProviderFn<R>`, expose `get: ProviderFn<R>` on `Provider<R>` and accept
 `ProviderComponent<R>` (function or provider) when only that operation is needed.
 Multiple required operations need no artificial function equivalent.
 
-In the constructor, store `getComponent(opts.provider, 'get')` and invoke that function
-directly thereafter. Resolve once and preserve the object's receiver. Test both a bare
-function and a method reading instance state, each called twice.
+Resolve once during initialization, typically in the constructor. Store the callable from
+`getComponent(opts.provider, 'get')`, binding object methods to their receiver. Test a bare
+function and a method reading instance state. Inspect the invocation path for repeated
+resolution, rebinding, or branching on representation. It must only call the stored function.
 
 ## Select the lifecycle contract
 
@@ -47,7 +49,12 @@ or stop while stopped must neither repeat work nor emit again. Test a failed sta
 a listener attached and confirm the caller still receives the failure. Restart support
 after shutdown is a separate capability.
 
-For transports, finish initialization before announcing startup. Manage owned resources
+Without a manager, race two starts and then two stops. Verify one transition and one
+outcome event per pair. Force shutdown failure separately and check both the caller's
+error and the error carried by the single `service:stopError` notification.
+
+Only require transport lifecycle operations for actual initialization or cleanup needs.
+For managed transports, finish initialization before announcing startup. Manage owned resources
 such as polling loops. Leave externally managed connections under their owner's control.
 Specify calls outside the operational window and what happens to in-flight work on stop.
 
@@ -56,8 +63,10 @@ Specify calls outside the operational window and what happens to in-flight work 
 ProcessManager is itself an idempotent Service. Emit its own orchestration outcomes
 without forwarding child events. Invoke only operations each child supports.
 
+- Test a nested manager alongside start-only and stop-only children. Check each phase
+  skips unsupported operations and each manager reports only its own outcomes.
 - Configure start and stop independently for registration or reverse order, defaulting
-  each to registration order. Order controls submission. The strategy controls concurrency.
+  each to registration order. Order controls submission. Concurrent strategies may finish out of order.
 - Allow separate strategies defaulting to a shared strategy, serial by default. Support
   per-component timeouts for both phases.
 - Default rollback to off. When enabled, stop successfully started children using the
