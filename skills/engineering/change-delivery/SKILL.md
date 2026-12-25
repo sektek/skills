@@ -6,6 +6,8 @@ description: Plan focused pull requests, prepare or verify signed Conventional C
 # Change delivery
 
 Source EDRs include general 0002, 0005, 0006, 0012.
+For clarification, uncertain scope, or conflicting guidance, use `decision-discovery`.
+If needed but unavailable, stop and ask the developer how to proceed.
 
 Check applicable organization, team, and repository decisions first. Use their specific
 rules within scope. Planning or reviewing a change grants no permission to publish it.
@@ -19,16 +21,29 @@ verification, including each PR in a stack. A green stack tip cannot clear a fai
 Include complete flow tests with new composition.
 
 Use Conventional Commits for every commit, including intermediate work, and every pull
-request title. Use `type(scope): summary` with optional scope and a breaking change marker
-where appropriate. For example, `fix(storage): propagate failed writes`. Check local
-release rules before choosing a type. Inspect generated merge and squash messages too.
+request title. Use `type(scope): summary` with optional scope. Check local release rules
+before choosing a type. Inspect generated merge and squash messages too.
+
+For breaking changes, require both `!` immediately before the colon and a
+`BREAKING CHANGE:` footer explaining the impact in every breaking commit. Use the
+marked subject as the PR title. Verify the squash message retains the footer even
+when generated from the title.
+
+```text
+feat(storage)!: remove synchronous reads
+
+BREAKING CHANGE: Callers must await readAsync instead of calling read.
+```
 
 ## Check signing before creating commits
 
 Every new commit by a human, agent, or service must carry an authorized cryptographic
 signature. Keep enforcement independent of client and host OS. A signature establishes
-signing identity. It cannot establish authorship or code correctness.
+signing identity. It cannot establish authorship, correctness, or whether review occurred.
 
+- Use the repository's signing mechanism. Define each automation identity's scope
+  and trace each signing request to its workload. Prefer noninteractive signing
+  without distributing long-lived private keys or human credentials.
 - Confirm the repository authorizes a distinct, revocable agent identity and that its
   approved signing mechanism is available. Never use a human identity for automation,
   distribute private keys to autonomous environments, or store them in source control

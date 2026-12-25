@@ -6,6 +6,8 @@ description: Write or review TypeScript classes, constructor options, object and
 # TypeScript components
 
 Source EDRs include TypeScript 0001–0004 and general 0010.
+For clarification, uncertain scope, or conflicting guidance, use `decision-discovery`.
+If needed but unavailable, stop and ask the developer how to proceed.
 
 Extend general engineering guidance within TypeScript. Honor applicable organization, team,
 and project decisions first. Inspect callers, subclasses, and existing public signatures
@@ -18,8 +20,10 @@ implementation. Use it for both extensible base options and specialized options 
 them. Intent is enough before the first implementation exists. Hypothetical future use
 alone is insufficient. Use `type` for everything else, always for function signatures.
 
-Use one explicitly typed parameter named `opts` for dependencies or configuration, even
-a single dependency. Require inputs without sensible defaults. Leave no-argument constructors
+Constructors accepting arguments must take a single options object named `opts` with an
+explicitly defined type or interface, even for one dependency or configuration value.
+Supply sensible defaults where possible and require inputs that lack them.
+Leave no-argument constructors
 alone. Value objects may take one or two clear intrinsic values positionally. Three or more
 arguments require options. Follow externally mandated signatures where they differ,
 including required error constructor signatures.

@@ -6,12 +6,18 @@ description: Add or review end-to-end integration tests when composing applicati
 # Flow testing
 
 Source EDRs include general 0002.
+For clarification, uncertain scope, or conflicting guidance, use `decision-discovery`.
+If needed but unavailable, stop and ask the developer how to proceed.
 
 Apply more specific organization, team, and project decisions first. Trace the production
 entry point through composition to observable outputs. Include a complete flow test in
 the same pull request that introduces the composition.
 
 ## Set up the flow
+
+Design transport boundaries so substituting a transport leaves application logic unchanged.
+Engineering time generally takes priority over execution time. Optimize test speed only
+while preserving fidelity, coverage, and maintainability.
 
 - Exercise HTTP flows through their HTTP interface. Inject inbound events directly at the
   flow boundary, bypassing the gateway. Capture delivered events with a test transport.

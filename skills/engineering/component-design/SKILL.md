@@ -6,6 +6,8 @@ description: Design, implement, refactor, or review software components and thei
 # Component design
 
 Source EDRs include general 0001, 0003, 0004, 0008, 0009, 0010.
+For clarification, uncertain scope, or conflicting guidance, use `decision-discovery`.
+If needed but unavailable, stop and ask the developer how to proceed.
 
 Apply more specific organization, team, project, and language decisions within their scope.
 Trace a real caller through the changed behavior. Identify what the caller supplies, what it
@@ -27,7 +29,8 @@ observes, and which decisions could change independently.
   consumers benefit from additional operations. A separate decision record is unnecessary.
   A justified composite can satisfy a narrower contract structurally. Alternatively,
   pass a bound operation such as `store.keys.bind(store)` to a function consumer.
-- Inject collaborators. Supply sensible defaults without requiring callers to configure them.
+- Inject collaborators. Choose sensible defaults for the most common expected use.
+  Never require callers to configure behavior with a sensible default.
   Require input when no sensible default exists. Never invent a default to make an
   input optional. For each demonstrated or reasonably anticipated customization, check
   that callers can replace just that behavior and compose overrides while retaining other
@@ -52,7 +55,9 @@ returning an empty list unless the contract explicitly provides that fallback.
 Define an observable failure channel for background work.
 
 Limit production inline functions to one expression across any number of lines. Extract
-complex expressions or meaningful responsibilities by name. Multi-statement callbacks are
+complex expressions or meaningful responsibilities by name. Never compress multiple
+statements into a complex expression just to meet the rule. Assess whether extracted
+responsibilities warrant independent unit tests. Multi-statement callbacks are
 fine in tests and prototypes. Refactor prototypes before shipping.
 
 Improve names and structure before commenting unless the structure deliberately serves

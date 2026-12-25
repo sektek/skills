@@ -45,11 +45,17 @@ unless marked TypeScript. When a decision changes, check the corresponding skill
 
 | Skill | Use it to | EDRs |
 | --- | --- | --- |
+| `decision-discovery` | Clarify applicable ADRs and EDRs on demand, without editing them | General and language indexes, TypeScript scope 0000 |
 | `component-design` | Design, refactor, and review behavior and composition | 0001, 0003, 0004, 0008–0010 |
 | `typescript-components` | Define class, options, type, and event contracts | TypeScript 0001–0004, general 0010 |
 | `package-boundaries` | Decide where dependencies live and what to version independently | 0007, 0011 |
 | `flow-testing` | Test application flows and cover regressions | 0002 |
 | `change-delivery` | Split changes, sign commits, and check review readiness | 0002, 0005, 0006, 0012 |
+
+The authoritative SEKTEK indexes are [general engineering](https://github.com/sektek/engineering/blob/main/README.md)
+and [TypeScript](https://github.com/sektek/engineering/blob/main/typescript/README.md).
+Install `engineering` alongside `documentation` for decision record work. Discovery itself
+requires neither documentation authoring nor a ticket workflow.
 
 For example, when adding a TypeScript event handler, use `component-design` and
 `typescript-components` during implementation. Use `flow-testing` when wiring the handler

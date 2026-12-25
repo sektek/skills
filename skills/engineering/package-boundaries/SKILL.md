@@ -6,10 +6,13 @@ description: Decide whether to extract a library, isolate an adapter dependency,
 # Package boundaries
 
 Source EDRs include general 0007 and 0011.
+For clarification, uncertain scope, or conflicting guidance, use `decision-discovery`.
+If needed but unavailable, stop and ask the developer how to proceed.
 
 Follow more specific organization, team, and project decisions. List consumers by
 application, the runtime and dependencies each needs, and who must coordinate upgrades.
-Make two decisions separately.
+Do not create shared abstractions or separate packages solely for hypothetical
+implementations. Make two decisions separately.
 
 1. **Where should code live?** Keep contracts and compatible implementations together.
    Move implementations requiring otherwise unnecessary dependencies or runtimes into
