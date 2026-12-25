@@ -19,9 +19,18 @@ Apply the `technical-writing`, `markdown-authoring`, and `documentation-environm
 
 ## Discover applicable decisions
 
-Use `decision-discovery` to identify applicable decisions and their authority before
-writing or reviewing a record. If unavailable, stop and ask the developer how to proceed.
-Use the chosen scope's numbering sequence and index when creating records.
+- Read project governance documents and follow their references to authoritative
+  decision repositories or indexes.
+- Identify the languages affected by the work from project configuration and
+  source files. Read the general decision index and any applicable language
+  indexes identified by the authoritative repository.
+- Apply the scope and precedence rules documented by those sources. In
+  multi-language projects, distinguish shared decisions from those applicable
+  only to a particular language.
+- Use the relevant scope's numbering sequence and index when creating records.
+  Identical numbers in separate scopes do not identify the same decision.
+- Report inaccessible authoritative sources or unresolved precedence conflicts
+  rather than assuming that no applicable decisions exist.
 
 ## Write the record
 

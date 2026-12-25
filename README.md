@@ -54,8 +54,7 @@ unless marked TypeScript. When a decision changes, check the corresponding skill
 
 The authoritative SEKTEK indexes are [general engineering](https://github.com/sektek/engineering/blob/main/README.md)
 and [TypeScript](https://github.com/sektek/engineering/blob/main/typescript/README.md).
-Install `engineering` alongside `documentation` for decision record work. Discovery itself
-requires neither documentation authoring nor a ticket workflow.
+The documentation and engineering plugins each handle decision discovery independently.
 
 For example, when adding a TypeScript event handler, use `component-design` and
 `typescript-components` during implementation. Use `flow-testing` when wiring the handler

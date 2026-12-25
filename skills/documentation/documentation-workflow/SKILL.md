@@ -9,10 +9,6 @@ Stages: (1) Discover source, tests, exports, package metadata, and existing docs
 
 Run autonomously by default. Support optional human approval checkpoints after any stage. Persist the outline and verification results even in autonomous mode; [outline](assets/outline.md) and [verification report](assets/verification-report.md) are starting templates for them. Each stage can be invoked independently. Do not invent missing implementation details; flag uncertainties. Verification and review may return work to drafting.
 
-When documentation depends on interpreting an existing ADR or EDR, determining its
-applicability, or resolving conflicting guidance, use `decision-discovery`. If needed
-but unavailable, stop and ask the developer how to proceed.
-
 ## Decide whether and where to document
 
 A code change does **not** imply a README change, or even a documentation change. Before editing, ask:
