@@ -1,6 +1,6 @@
 ---
 name: component-design
-description: Design, implement, refactor, or review software components and their composition, including dependency injection, extension points, failure handling, and production callbacks.
+description: Plan, design, implement, refactor, or review software components and their composition, including dependency injection, extension points, failure handling, and production callbacks.
 ---
 
 # Component design
@@ -8,6 +8,13 @@ description: Design, implement, refactor, or review software components and thei
 Source EDRs include general 0001, 0003, 0004, 0008, 0009, 0010.
 For clarification, uncertain scope, or conflicting guidance, use `decision-discovery`.
 If needed but unavailable, stop and ask the developer how to proceed.
+
+During planning or design, inspect callers and existing contracts. Assign responsibilities,
+choose collaborators and defaults, and identify independently testable work. Write acceptance
+criteria showing which behaviors callers can replace independently and how failures reach them.
+For planning alone, stop at the plan. Do not edit files, provision infrastructure, run
+tests, commit, or publish. During implementation or review, apply the requirements below
+and distinguish planned checks from actual results.
 
 Apply more specific organization, team, project, and language decisions within their scope.
 Trace a real caller through the changed behavior. Identify what the caller supplies, what it

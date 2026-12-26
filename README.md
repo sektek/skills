@@ -56,9 +56,15 @@ The authoritative SEKTEK indexes are [general engineering](https://github.com/se
 and [TypeScript](https://github.com/sektek/engineering/blob/main/typescript/README.md).
 The documentation and engineering plugins each handle decision discovery independently.
 
-For example, when adding a TypeScript event handler, use `component-design` and
-`typescript-components` during implementation. Use `flow-testing` when wiring the handler
-into the application and `change-delivery` when preparing commits and pull requests.
+When planning a TypeScript event handler, use `component-design` and `typescript-components`
+to choose the contract and specify how callers observe failures. If the handler joins a
+database-backed flow, use `flow-testing` to specify the persisted state and events expected
+after a retry. Use `change-delivery` when splitting the work into pull requests. Consider
+`package-boundaries` if a driver would become a dependency of unrelated consumers.
+
+For planning alone, capture those scenarios as acceptance criteria and stop. During
+implementation, include the flow test with the wiring. Before requesting review, confirm
+the required CI flow tests actually passed.
 
 ### synaptik-engineering
 

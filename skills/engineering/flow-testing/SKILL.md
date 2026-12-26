@@ -1,6 +1,6 @@
 ---
 name: flow-testing
-description: Add or review end-to-end integration tests when composing application flows, changing HTTP or event-driven behavior, or fixing an application defect.
+description: Plan, design, add, or review end-to-end integration tests for application flow composition, HTTP or event-driven behavior changes, or application defect fixes.
 ---
 
 # Flow testing
@@ -8,6 +8,14 @@ description: Add or review end-to-end integration tests when composing applicati
 Source EDRs include general 0002.
 For clarification, uncertain scope, or conflicting guidance, use `decision-discovery`.
 If needed but unavailable, stop and ask the developer how to proceed.
+
+During planning or design, trace the proposed flow through production wiring. Specify
+external substitutions, self-contained infrastructure, and any required database engine
+and schema. Assign the complete flow test to the composition PR. Record observable
+success, failure, edge and applicable regression scenarios and CI gates as acceptance criteria.
+For planning alone, stop at the plan. Do not edit files, provision infrastructure, run
+tests, commit, or publish. During implementation or review, apply the requirements below
+and distinguish planned checks from actual results.
 
 Apply more specific organization, team, and project decisions first. Trace the production
 entry point through composition to observable outputs. Include a complete flow test in

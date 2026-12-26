@@ -5,9 +5,9 @@ description: Clarify a cited engineering or architecture decision, determine whi
 
 # Discover applicable decisions
 
-Use engineering skills directly for routine implementation and review. Look up decisions
-when a citation needs clarification, scope is uncertain, guidance conflicts, or a task
-requires discovery. Start with the specific question and affected behavior.
+Use engineering skills directly for routine planning, design, implementation, and review.
+Look up decisions when a citation needs clarification, scope is uncertain, guidance conflicts,
+or a task requires discovery. Start with the specific question and affected behavior.
 
 ## Locate the authority
 

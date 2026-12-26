@@ -1,6 +1,6 @@
 ---
 name: package-boundaries
-description: Decide whether to extract a library, isolate an adapter dependency, or version packages independently when organizing applications and monorepos.
+description: Plan, design, or review package boundaries in applications and monorepos. Decide whether to extract a library, isolate an adapter dependency, or version packages independently.
 ---
 
 # Package boundaries
@@ -8,6 +8,13 @@ description: Decide whether to extract a library, isolate an adapter dependency,
 Source EDRs include general 0007 and 0011.
 For clarification, uncertain scope, or conflicting guidance, use `decision-discovery`.
 If needed but unavailable, stop and ask the developer how to proceed.
+
+During planning or design, inspect consumers, runtimes, and manifests. Explain dependency
+isolation and versioning separately using actual needs. Specify acceptance criteria for
+what each consumer can install, build, and load without unrelated dependencies.
+For planning alone, stop at the plan. Do not edit files, provision infrastructure, run
+tests, commit, or publish. During implementation or review, apply the requirements below
+and distinguish planned checks from actual results.
 
 Follow more specific organization, team, and project decisions. List consumers by
 application, the runtime and dependencies each needs, and who must coordinate upgrades.

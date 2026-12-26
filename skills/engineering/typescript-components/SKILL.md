@@ -1,6 +1,6 @@
 ---
 name: typescript-components
-description: Write or review TypeScript classes, constructor options, object and function types, and typed event notifications. Apply only to TypeScript code.
+description: Plan, design, write, or review TypeScript components, classes, constructor options, object and function types, and typed event notifications. Apply only to TypeScript code.
 ---
 
 # TypeScript components
@@ -8,6 +8,14 @@ description: Write or review TypeScript classes, constructor options, object and
 Source EDRs include TypeScript 0001–0004 and general 0010.
 For clarification, uncertain scope, or conflicting guidance, use `decision-discovery`.
 If needed but unavailable, stop and ask the developer how to proceed.
+
+During planning or design, inspect public signatures and callers for compatibility impact.
+Choose declarations, constructor options, access and extension points, and serialization
+contracts as applicable. Specify failure criteria. When typed notifications are needed,
+include what callers observe with and without listeners in the acceptance criteria.
+For planning alone, stop at the plan. Do not edit files, provision infrastructure, run
+tests, commit, or publish. During implementation or review, apply the requirements below
+and distinguish planned checks from actual results.
 
 Extend general engineering guidance within TypeScript. Honor applicable organization, team,
 and project decisions first. Inspect callers, subclasses, and existing public signatures
