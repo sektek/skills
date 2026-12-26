@@ -1,6 +1,6 @@
 ---
 name: change-delivery
-description: Plan focused pull requests, prepare or verify signed Conventional Commits, review signing enforcement, or check readiness for human or agent review.
+description: Plan or decompose changes into focused pull requests and stacks, prepare or verify signed Conventional Commits, review signing enforcement, or check readiness for human or agent review.
 ---
 
 # Change delivery
@@ -9,8 +9,16 @@ Source EDRs include general 0002, 0005, 0006, 0012.
 For clarification, uncertain scope, or conflicting guidance, use `decision-discovery`.
 If needed but unavailable, stop and ask the developer how to proceed.
 
+During planning or design, inspect repository policy and CI configuration. Outline each
+PR's purpose, dependencies, and breaking changes. Record signing prerequisites, concrete
+verification scenarios, and CI and review gates as acceptance criteria for each PR.
+For planning alone, make no edits unless explicitly asked to save the plan or to create
+or update planning tickets. Do not implement changes, provision infrastructure, run tests,
+commit, or publish code. During implementation or review, apply the requirements below
+and distinguish planned checks from actual results.
+
 Check applicable organization, team, and repository decisions first. Use their specific
-rules within scope. Planning or reviewing a change grants no permission to publish it.
+rules within scope. Planning or reviewing a change grants no permission to publish code.
 
 ## Plan independently verifiable changes
 
