@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.6.1](https://github.com/sektek/skills/compare/v1.6.0...v1.6.1) (2026-12-26)
+
+### Bug Fixes
+
+* **skills:** activate engineering guidance during planning and design ([#30](https://github.com/sektek/skills/issues/30)) ([a97f440](https://github.com/sektek/skills/commit/a97f44000816c5e1c31599854327c0a32405b288))
+
 ## [1.6.0](https://github.com/sektek/skills/compare/v1.5.0...v1.6.0) (2026-12-26)
 
 ### Features
