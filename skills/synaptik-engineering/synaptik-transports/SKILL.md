@@ -1,9 +1,16 @@
 ---
 name: synaptik-transports
-description: Build or review Synaptik Transport Channels and Transport Gateways, including delivery, batching, codecs, acknowledgement, recovery, and resource ownership.
+description: Plan, design, implement, or review Synaptik Transport Channels and Transport Gateways, including delivery guarantees, batching, codecs, acknowledgement, recovery, and resource ownership.
 ---
 
 # Synaptik transport boundaries
+
+During ticket planning, design, or decomposition, use only the relevant guidance below.
+Define send completion or receipt guarantees and identify independently configurable
+policies. Specify acceptance criteria for supported modes, failure timing, and any owned
+resources that need cleanup.
+For planning alone, stop at the plan without writing code or running tests. During
+implementation or review, implement or verify the selected contracts and scenarios.
 
 Apply `synaptik-flows` for handler and gateway contracts, `synaptik-observability` for
 notifications, and `synaptik-components` for lifecycle. Use `flow-testing` for assembled
@@ -33,7 +40,8 @@ synchronous, and transient. Neither side can assume a Synaptik peer.
   out of downstream contracts. Document how propagation success and failure map to supported
   acknowledgement, rejection, and redelivery operations. Keep processing and receipt outcomes
   separate even when the latter depends on the former.
-  Where supported, allow acknowledgement on receipt or after successful propagation.
+  Document the supported policy. Acknowledgement on receipt and acknowledgement after
+  successful propagation are both valid where available. An adapter need not offer both.
   A job gateway may propagate failure to the executor to trigger its retry policy.
 - Keep native retry and redelivery available even with custom recovery. Allow independent
   configuration of acknowledgement, rejection, recovery, destination selection, and delivery
@@ -44,7 +52,8 @@ synchronous, and transient. Neither side can assume a Synaptik peer.
 Serialization encodes data for transport. Deserialization decodes it. Transformation maps
 between event and transport data structures using relevant metadata. Supply that metadata
 to transformers. Allow independent replacement of each applicable step with common defaults.
-Let the transport determine necessary steps and ordering without prescribing interface
+Omit serialization, deserialization, and transformation when the transport does not need
+them. Let the transport determine the steps and ordering without prescribing interface
 names or provider types. Retain other defaults when replacing one step, provided adjacent
 input and output contracts still match. For example, swap decoders while preserving the
 transformer's input shape. Where headers exist, change header mapping without replacing
@@ -54,9 +63,9 @@ a compatible body encoder.
 
 Hold delivery pending, then fail it. Verify blocking send waits and rejects. Repeat with
 nonblocking acceptance and verify the completed call stays successful while the failure
-notification arrives. Vary batching separately. Fail propagation under both acknowledgement
-policies. Check that receipt acknowledgement already occurred in the first case and that
-success-based acknowledgement is withheld in the second. Check rejection or redelivery
+notification arrives. Vary batching separately. For each supported acknowledgement policy,
+fail propagation. With acknowledgement on receipt, verify it already occurred. With
+acknowledgement after success, verify it is withheld. Check rejection or redelivery
 against the configured policy.
 
 Assert processing success separately from a later acknowledgement failure.

@@ -1,9 +1,16 @@
 ---
 name: synaptik-flows
-description: Design, implement, or review Synaptik event flows, Endpoint, Processor, Channel and Gateway contracts, fan-out strategies, and downstream failure boundaries.
+description: Plan, design, implement, or review Synaptik event flows, Endpoint, Processor, Channel and Gateway contracts, execution strategies, and downstream failure boundaries.
 ---
 
 # Synaptik event flows
+
+During ticket planning, design, or decomposition, use only the relevant guidance below.
+Assign handler roles and trace who controls propagation. Separate independently variable
+policies from scheduling. Specify acceptance criteria for successful dispatch and for
+failures on each side of a handler boundary.
+For planning alone, stop at the plan without writing code or running tests. During
+implementation or review, implement or verify the selected contracts and scenarios.
 
 Apply `component-design` and `typescript-components`. Use `synaptik-components` for
 Utility Belt component resolution and managed lifecycle, `synaptik-observability` for

@@ -1,9 +1,16 @@
 ---
 name: synaptik-observability
-description: Define, instrument, test, or review Synaptik component notifications and distinguish event processing from transport and downstream outcomes.
+description: Plan, design, implement, test, or review Synaptik component notifications, canonical event and transport contracts, and local and downstream outcomes.
 ---
 
 # Synaptik observability
+
+During ticket planning, design, or decomposition, use only the relevant guidance below.
+Map each observable outcome to its owner and canonical contract. Identify where variable
+policies change timing. Specify acceptance criteria for expected notifications and those
+that would falsely imply success or misattribute failure.
+For planning alone, stop at the plan without writing code or running tests. During
+implementation or review, implement or verify the selected contracts and scenarios.
 
 Apply `typescript-components` for typed events and `synaptik-components` for lifecycle
 notifications. For unclear requirements use `decision-discovery` with Synaptik ADRs

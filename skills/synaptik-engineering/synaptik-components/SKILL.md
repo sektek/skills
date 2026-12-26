@@ -1,9 +1,16 @@
 ---
 name: synaptik-components
-description: Implement or review Synaptik components using Utility Belt contracts, dependency resolution, lifecycle transitions, or ProcessManager orchestration.
+description: Plan, design, implement, or review Synaptik components using Utility Belt behavioral contracts, dependency resolution, lifecycle, resource ownership, and ProcessManager orchestration.
 ---
 
 # Synaptik components and lifecycle
+
+During ticket planning, design, or decomposition, use only the relevant guidance below.
+Choose the dependency contracts, resource owners, and lifecycle operations. Identify
+which collaborators vary independently. Specify acceptance criteria for receiver binding,
+concurrent transitions, or cleanup as applicable.
+For planning alone, stop at the plan without writing code or running tests. During
+implementation or review, implement or verify the selected contracts and scenarios.
 
 Apply `component-design` and `typescript-components`. For ambiguous or conflicting guidance,
 use `decision-discovery` with both repositories' scope documents. If a needed skill is missing,

@@ -70,14 +70,17 @@ Each repository has its own numbering sequence and scope document (0000).
 
 | Skill | Use it to | Synaptik | Utility Belt |
 | --- | --- | --- | --- |
-| `synaptik-components` | Resolve dependencies and manage lifecycle transitions and orchestration | ADR 0010 | ADRs 0001, 0003, 0004 and EDR 0002 |
+| `synaptik-components` | Plan component contracts, resource ownership, and lifecycle orchestration | ADR 0010 | ADRs 0001, 0003, 0004 and EDR 0002 |
 | `synaptik-flows` | Choose handler roles, isolate failures, and delegate scheduling | ADRs 0001–0004, 0007 and EDR 0005 | |
 | `synaptik-transports` | Define delivery, receipt, conversion, and recovery behavior | ADRs 0006, 0008, 0010–0012 and EDR 0009 | |
-| `synaptik-observability` | Verify component, event, and transport notifications | ADRs 0002, 0003, 0011, 0012 | EDR 0002 |
+| `synaptik-observability` | Design and verify component, event, and transport notifications | ADRs 0002, 0003, 0011, 0012 | EDR 0002 |
 
-For a batching publisher, use `synaptik-transports` to define when a send completes and
-`synaptik-observability` to check that queued events are only reported as delivered
-after successful delivery.
+During ticket planning, design, or decomposition, choose skills by topic. For a batching
+publisher, use `synaptik-transports` to define when each send completes and
+`synaptik-observability` to specify how a later delivery failure reaches observers.
+If the publisher owns a buffer, use `synaptik-components` to plan shutdown with pending
+work. Record these scenarios as acceptance criteria. Save implementation and test execution
+for the implementation task.
 
 ### dev-workflow
 
