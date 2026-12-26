@@ -60,6 +60,28 @@ For example, when adding a TypeScript event handler, use `component-design` and
 `typescript-components` during implementation. Use `flow-testing` when wiring the handler
 into the application and `change-delivery` when preparing commits and pull requests.
 
+### synaptik-engineering
+
+Install alongside `engineering` for Synaptik work. General and TypeScript decisions continue
+to apply unless explicitly superseded within scope. [Synaptik decisions](https://github.com/sektek/synaptik/blob/main/docs/decisions/README.md)
+govern Synaptik. [Utility Belt decisions](https://github.com/sektek/utility-belt/blob/main/docs/decisions/README.md)
+govern the foundational abstractions Synaptik adopts, implements, or extends.
+Each repository has its own numbering sequence and scope document (0000).
+
+| Skill | Use it to | Synaptik | Utility Belt |
+| --- | --- | --- | --- |
+| `synaptik-components` | Plan component contracts, resource ownership, and lifecycle orchestration | ADR 0010 | ADRs 0001, 0003, 0004 and EDR 0002 |
+| `synaptik-flows` | Choose handler roles, isolate failures, and delegate scheduling | ADRs 0001–0004, 0007 and EDR 0005 | |
+| `synaptik-transports` | Define delivery, receipt, conversion, and recovery behavior | ADRs 0006, 0008, 0010–0012 and EDR 0009 | |
+| `synaptik-observability` | Design and verify component, event, and transport notifications | ADRs 0002, 0003, 0011, 0012 | EDR 0002 |
+
+During ticket planning, design, or decomposition, choose skills by topic. For a batching
+publisher, use `synaptik-transports` to define when each send completes and
+`synaptik-observability` to specify how a later delivery failure reaches observers.
+If the publisher owns a buffer, use `synaptik-components` to plan shutdown with pending
+work. Record these scenarios as acceptance criteria. Save implementation and test execution
+for the implementation task.
+
 ### dev-workflow
 
 Taking work from a Linear ticket to reviewed pull requests.
@@ -102,6 +124,7 @@ Add the marketplace, then install the plugins you want:
 /plugin marketplace add sektek/skills
 /plugin install documentation@sektek-skills
 /plugin install engineering@sektek-skills
+/plugin install synaptik-engineering@sektek-skills
 /plugin install dev-workflow@sektek-skills
 /plugin install environment@sektek-skills
 ```

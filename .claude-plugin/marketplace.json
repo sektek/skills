@@ -26,6 +26,15 @@
       ]
     },
     {
+      "name": "synaptik-engineering",
+      "description": "Extend engineering guidance for Synaptik flows, transports, observability, and Utility Belt abstractions.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/synaptik-engineering/"
+      ]
+    },
+    {
       "name": "dev-workflow",
       "description": "Skills for taking work from a Linear ticket to reviewed pull requests: tickets, worktrees, verification, self-review, and PR handling.",
       "source": "./",
