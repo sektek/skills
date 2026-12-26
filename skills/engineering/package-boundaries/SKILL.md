@@ -12,8 +12,9 @@ If needed but unavailable, stop and ask the developer how to proceed.
 During planning or design, inspect consumers, runtimes, and manifests. Explain dependency
 isolation and versioning separately using actual needs. Specify acceptance criteria for
 what each consumer can install, build, and load without unrelated dependencies.
-For planning alone, stop at the plan. Do not edit files, provision infrastructure, run
-tests, commit, or publish. During implementation or review, apply the requirements below
+For planning alone, make no edits unless explicitly asked to save the plan or to create
+or update planning tickets. Do not implement changes, provision infrastructure, run tests,
+commit, or publish code. During implementation or review, apply the requirements below
 and distinguish planned checks from actual results.
 
 Follow more specific organization, team, and project decisions. List consumers by

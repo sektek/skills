@@ -62,9 +62,10 @@ database-backed flow, use `flow-testing` to specify the persisted state and even
 after a retry. Use `change-delivery` when splitting the work into pull requests. Consider
 `package-boundaries` if a driver would become a dependency of unrelated consumers.
 
-For planning alone, capture those scenarios as acceptance criteria and stop. During
-implementation, include the flow test with the wiring. Before requesting review, confirm
-the required CI flow tests actually passed.
+During planning, capture those scenarios as acceptance criteria. If explicitly asked,
+save the plan or create or update planning tickets. During implementation, include the
+flow test with the wiring. Before requesting review, confirm the required CI flow tests
+actually passed.
 
 ### synaptik-engineering
 

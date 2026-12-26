@@ -12,8 +12,9 @@ If needed but unavailable, stop and ask the developer how to proceed.
 During planning or design, inspect callers and existing contracts. Assign responsibilities,
 choose collaborators and defaults, and identify independently testable work. Write acceptance
 criteria showing which behaviors callers can replace independently and how failures reach them.
-For planning alone, stop at the plan. Do not edit files, provision infrastructure, run
-tests, commit, or publish. During implementation or review, apply the requirements below
+For planning alone, make no edits unless explicitly asked to save the plan or to create
+or update planning tickets. Do not implement changes, provision infrastructure, run tests,
+commit, or publish code. During implementation or review, apply the requirements below
 and distinguish planned checks from actual results.
 
 Apply more specific organization, team, project, and language decisions within their scope.

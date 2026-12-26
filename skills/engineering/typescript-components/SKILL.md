@@ -13,8 +13,9 @@ During planning or design, inspect public signatures and callers for compatibili
 Choose declarations, constructor options, access and extension points, and serialization
 contracts as applicable. Specify failure criteria. When typed notifications are needed,
 include what callers observe with and without listeners in the acceptance criteria.
-For planning alone, stop at the plan. Do not edit files, provision infrastructure, run
-tests, commit, or publish. During implementation or review, apply the requirements below
+For planning alone, make no edits unless explicitly asked to save the plan or to create
+or update planning tickets. Do not implement changes, provision infrastructure, run tests,
+commit, or publish code. During implementation or review, apply the requirements below
 and distinguish planned checks from actual results.
 
 Extend general engineering guidance within TypeScript. Honor applicable organization, team,

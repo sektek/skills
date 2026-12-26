@@ -13,8 +13,9 @@ During planning or design, trace the proposed flow through production wiring. Sp
 external substitutions, self-contained infrastructure, and any required database engine
 and schema. Assign the complete flow test to the composition PR. Record observable
 success, failure, edge and applicable regression scenarios and CI gates as acceptance criteria.
-For planning alone, stop at the plan. Do not edit files, provision infrastructure, run
-tests, commit, or publish. During implementation or review, apply the requirements below
+For planning alone, make no edits unless explicitly asked to save the plan or to create
+or update planning tickets. Do not implement changes, provision infrastructure, run tests,
+commit, or publish code. During implementation or review, apply the requirements below
 and distinguish planned checks from actual results.
 
 Apply more specific organization, team, and project decisions first. Trace the production
