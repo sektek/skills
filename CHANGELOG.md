@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.6.0](https://github.com/sektek/skills/compare/v1.5.0...v1.6.0) (2026-12-26)
+
+### Features
+
+* **skills:** add Synaptik engineering plugin ([#29](https://github.com/sektek/skills/issues/29)) ([3ef1dca](https://github.com/sektek/skills/commit/3ef1dca36810c170b28251504e6139d58774f8b2))
+
 ## [1.5.0](https://github.com/sektek/skills/compare/v1.4.0...v1.5.0) (2026-12-25)
 
 ### Features
