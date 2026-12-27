@@ -1,6 +1,6 @@
 ---
 name: component-design
-description: Plan, design, implement, refactor, or review software components and their composition, including dependency injection, extension points, failure handling, and callbacks supplied during application flow composition.
+description: Guidance on software component design and composition. Use during planning, design, implementation, refactoring, and review.
 ---
 
 # Component design
