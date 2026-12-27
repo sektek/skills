@@ -69,13 +69,25 @@ requirement, including supplying function-based components as providers, predica
 processors, or handlers. Classify the code by its responsibility, not its location.
 A class method that assembles an application flow is subject to this rule too.
 
-Limit inline functions supplying component behavior during production application flow
-composition to one expression across any number of lines. Extract multistatement callbacks,
-complex expressions, or independently meaningful responsibilities into named functions or
-components that can be tested independently. Unit test nontrivial extracted behavior outside
-the flow. Never compress multiple statements into a complex expression just to meet the rule.
+Prefer simple, single-expression inline functions when supplying component behavior during
+production application flow composition. Keep simple behavior inline when it clearly
+communicates intent and does not warrant a separate component. Do not extract a simple
+expression solely because it is inline. Inline functions in this scope must consist of one
+expression across any number of lines. Extract multistatement callbacks, complex expressions,
+or independently meaningful responsibilities into named functions or components that can be
+tested independently. Unit test nontrivial extracted behavior outside the flow. Never compress
+multiple statements into a complex expression just to meet the rule.
 
-For example, this flow wiring requires extraction:
+For example, prefer this simple inline provider when the component's contract permits an
+optional identifier:
+
+```typescript
+const component = new MyComponent({
+  provider: event => event?.id,
+});
+```
+
+In contrast, this flow wiring requires extraction:
 
 ```typescript
 const component = new MyComponent({
@@ -94,8 +106,6 @@ import { requireEventId } from './require-event-id';
 
 const component = new MyComponent({ provider: requireEventId });
 ```
-
-A simple provider such as `event => event.id` can remain inline.
 
 Internal implementation callbacks are outside the rule, even if passed to a constructor or
 function. For example, this Promise executor and timer callback implement a component's own
