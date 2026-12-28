@@ -1,6 +1,6 @@
 ---
 name: component-design
-description: Plan, design, implement, refactor, or review software components and their composition, including dependency injection, extension points, failure handling, and production callbacks.
+description: Guidance on software component design and composition. Use during planning, design, implementation, refactoring, and review.
 ---
 
 # Component design
@@ -52,7 +52,7 @@ For example, if callers vary retry timing independently of retry eligibility, le
 a delay function while keeping the default eligibility check. Test both that combination and
 a custom eligibility check with default timing.
 
-## Trace failure and readability
+## Trace failure
 
 Test what callers observe when a dependency fails. Propagate failures using the contract's
 conventions, preserving relevant details across translations. Only recover or suppress when
@@ -62,11 +62,103 @@ the contract defines that handling. For example, propagate a lookup timeout inst
 returning an empty list unless the contract explicitly provides that fallback.
 Define an observable failure channel for background work.
 
-Limit production inline functions to one expression across any number of lines. Extract
-complex expressions or meaningful responsibilities by name. Never compress multiple
-statements into a complex expression just to meet the rule. Assess whether extracted
-responsibilities warrant independent unit tests. Multi-statement callbacks are
-fine in tests and prototypes. Refactor prototypes before shipping.
+## Keep application flow composition readable
+
+Application flow composition configures and connects components to fulfill an application
+requirement, including supplying function-based components as providers, predicates,
+processors, or handlers. Classify the code by its responsibility, not its location.
+A class method that assembles an application flow is subject to this rule too.
+
+Simple, single-expression inline functions are permitted when supplying component behavior
+during production application flow composition. This is permission to inline simple behavior,
+not a preference for inline functions over named functions or components.
+
+If an existing function or component already satisfies the required contract, supply it directly.
+Do not wrap a compatible function or component in an inline function solely to delegate to it.
+A simple inline function may adapt behavior when the contracts differ, but must satisfy the
+same single-expression constraint.
+
+Do not extract a simple expression solely because it is inline. Inline functions in this scope
+must consist of one expression across any number of lines. Extract multistatement callbacks,
+complex expressions, or independently meaningful responsibilities into named functions or
+components that can be tested independently. Unit test nontrivial extracted behavior outside
+the flow. Never compress multiple statements into a complex expression just to meet the rule.
+
+When `MyProcessor` already satisfies the processor contract, avoid this forwarding callback:
+
+```typescript
+const myProcessor = new MyProcessor();
+
+const myComponent = new MyComponent({
+  processor: event => myProcessor.process(event),
+});
+```
+
+Supply the compatible component directly instead:
+
+```typescript
+const myProcessor = new MyProcessor();
+
+const myComponent = new MyComponent({
+  processor: myProcessor,
+});
+```
+
+This simple inline provider is acceptable when the component's contract permits an optional
+identifier:
+
+```typescript
+const component = new MyComponent({
+  provider: event => event?.id,
+});
+```
+
+In contrast, this flow wiring requires extraction:
+
+```typescript
+const component = new MyComponent({
+  provider: event => {
+    const id = event.id.trim();
+    if (!id) throw new Error('Missing ID');
+    return id;
+  },
+});
+```
+
+Supply the independently implemented and tested provider by name instead:
+
+```typescript
+import { requireEventId } from './require-event-id';
+
+const component = new MyComponent({ provider: requireEventId });
+```
+
+Internal implementation callbacks are outside the rule, even if passed to a constructor or
+function. For example, this Promise executor and timer callback implement a component's own
+timeout behavior:
+
+```typescript
+let handle: ReturnType<typeof setTimeout>;
+const timeout = new Promise((_resolve, reject) => {
+  handle = setTimeout(() => {
+    const error = new Error('Operation timed out');
+    reject(error);
+  }, maxWaitMs);
+});
+
+try {
+  await Promise.race([promise, timeout]);
+} finally {
+  clearTimeout(handle!);
+}
+```
+
+Do not extract these callbacks solely to satisfy the flow-composition rule. Test the component
+through its contract and apply the responsibility-boundary guidance above when independently
+meaningful internal behavior warrants extraction. Multi-statement callbacks are fine in tests
+and prototypes. Refactor prototype flow composition before shipping.
+
+## Document and review behavior
 
 Improve names and structure before commenting unless the structure deliberately serves
 performance. Comment only to explain otherwise unclear reasons.
