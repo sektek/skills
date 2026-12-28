@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.6.2](https://github.com/sektek/skills/compare/v1.6.1...v1.6.2) (2026-12-28)
+
+### Bug Fixes
+
+* **component-design:** scope inline callbacks to application flows ([#31](https://github.com/sektek/skills/issues/31)) ([a4677fc](https://github.com/sektek/skills/commit/a4677fc47a5dc91e590fa5930c8268676efeff2f))
+
 ## [1.6.1](https://github.com/sektek/skills/compare/v1.6.0...v1.6.1) (2026-12-26)
 
 ### Bug Fixes
